@@ -11613,5 +11613,410 @@
     "actualPPTChanged": false,
     "TCADCodeChanged": false,
     "pdfBinaryStoredInGitHub": false
+  },
+  "projectBExpandedQBSweep20261204": {
+    "status": "OBSERVED_SWB_STATUS_ONLY",
+    "worker": "unconfirmed/common review",
+    "qbCount": 27,
+    "trapOffDone": 27,
+    "trapOnDone": [
+      4.3,
+      6,
+      6.4,
+      6.7,
+      6.8,
+      7,
+      7.3,
+      7.4,
+      7.5,
+      7.9
+    ],
+    "trapOnFailed": [
+      4,
+      4.5,
+      5.6,
+      5.7,
+      5.8,
+      5.9,
+      6.1,
+      6.2,
+      6.3,
+      6.5,
+      6.6,
+      6.9,
+      7.1,
+      7.2,
+      7.6,
+      7.7,
+      8
+    ],
+    "vstop": 5,
+    "actual5VVerified": false,
+    "iqeOptimumVerified": false,
+    "next": "Verify logs and matched-J paired ON/OFF IQE and diagnostic recombination"
+  },
+  "projectBChang2020MechanismReview20261204": {
+    "status": "LITERATURE_REVIEW_PROPOSED_ANALYSIS",
+    "primaryDOI": "10.1186/s11671-020-03372-3",
+    "counterpointDOI": "10.1038/s41467-023-36773-w",
+    "comparisonJ_A_cm2": [
+      1,
+      10,
+      40,
+      100
+    ],
+    "mechanismVerifiedInCMP": false,
+    "iqeOptimumVerified": false,
+    "next": "Matched current ON/OFF IQE, edge/center hole/current, valence band and edge-local recombination; test not force agreement"
+  },
+  "projectBIQEInventory20261204": {
+    "status": "OBSERVED_N6_PLT_TERMINAL_ONLY_BIAS_TDRS_PRESENT",
+    "path": "/users/student/team3/JSB/CMP_3V/CMP_B_5nm_3V",
+    "pairedConditions": 20,
+    "n6BiasTdrCount": 15,
+    "n6CurveTraceFinished": true,
+    "n6AreaFactor": 1,
+    "pltRecombination": false,
+    "iqeExtracted": false,
+    "next": "gtree mapping; snapshot time audit; svisual batch integrate_field smoke test"
+  },
+  "projectBIQENodeMapping20261204": {
+    "status": "OBSERVED_NODE_MAPPING_N6_FIELDS_NO_INTEGRALS",
+    "pairs": [
+      [
+        4.3,
+        430,
+        436
+      ],
+      [
+        6,
+        5,
+        6
+      ],
+      [
+        6.4,
+        290,
+        296
+      ],
+      [
+        6.7,
+        150,
+        156
+      ],
+      [
+        6.8,
+        220,
+        226
+      ],
+      [
+        7,
+        94,
+        100
+      ],
+      [
+        7.3,
+        304,
+        310
+      ],
+      [
+        7.4,
+        318,
+        324
+      ],
+      [
+        7.5,
+        108,
+        114
+      ],
+      [
+        7.9,
+        346,
+        352
+      ]
+    ],
+    "n6FinalV": 5,
+    "n6TdrFields": [
+      "RadiativeRecombination",
+      "srhRecombination",
+      "AugerRecombination",
+      "eGapStatesRecombination",
+      "hCurrentDensity-X",
+      "hCurrentDensity-Y",
+      "hDensity"
+    ],
+    "hGapSaved": false,
+    "iqeExtracted": false,
+    "next": "Local help integrate_field, explicit QW regions and file output test; audit remaining nodes"
+  },
+  "projectBIQEIntegrationTest320261204": {
+    "status": "OBSERVED_PASS",
+    "node": 6,
+    "biasV": 5,
+    "rad": 9770910169600000,
+    "srh": 565650758342000,
+    "auger": 4573715114400000,
+    "eGap": 36852979120000,
+    "domainUm2": 0.119999945164,
+    "unit": "s^-1 um^-1",
+    "fullBatchExtracted": false,
+    "next": "Extract existing paired 20-node TDR Rrad and area; package PLT, pp, audit; compute conditional injection IQE matched J"
+  },
+  "projectBBulkRadiativeExtraction20261204": {
+    "status": "OBSERVED_320_ROWS_NO_NA",
+    "nodes": 20,
+    "rowsPerNode": 16,
+    "rows": 320,
+    "explicitNA": 0,
+    "zip": "/users/student/team3/CMP_B_IQE_FULL.U8ux7R/CMP_B_IQE_DATA.zip",
+    "zipUploaded": false,
+    "iqeComputed": false,
+    "next": "Upload archive; validate actual raw, PLT, pp, audit and matched-J IQE"
+  },
+  "projectBPLTAudit20261204": {
+    "status": "OBSERVED_20_PLT_PARSED",
+    "files": 20,
+    "finalV": 5,
+    "anodeDisplacementZero": true,
+    "allNominalBiasPointsPresent": true,
+    "conditionalCommonJ": [
+      4.16205633880759,
+      24557.291475547998
+    ],
+    "targetsCommon": [
+      10,
+      40,
+      100
+    ],
+    "pending": [
+      "raw.csv",
+      "audit.txt",
+      "pp_des.cmd"
+    ],
+    "iqeComputed": false
+  },
+  "projectBMatchedIQE20261204": {
+    "status": "DERIVED_CONDITIONAL_2D_MATCHED_J",
+    "files": 42,
+    "rows": 320,
+    "bestObservedQbNm": 6.8,
+    "comparisonJ": [
+      10,
+      40,
+      100
+    ],
+    "bestOnIQE": [
+      38.8701,
+      55.374,
+      62.8378
+    ],
+    "j40BestDamagePenaltyQbNm": 7,
+    "j40PenaltyPctPoint": {
+      "qb6p8": 14.3455,
+      "qb7": 4.3076,
+      "qb7p9": 10.7516
+    },
+    "mechanismConfirmed": false,
+    "baseline8Paired": false,
+    "next": "matched J40 representative 6.8/7/7.9 sidewall eGap and lateral hole current; verify mesh/TD R metadata"
+  },
+  "projectBRepresentativeFreeze20261204": {
+    "status": "USER_CONFIRMED_REPRESENTATIVE_MECHANISM_ANALYSIS",
+    "qbNm": [
+      6,
+      6.8,
+      7,
+      7.5,
+      7.9
+    ],
+    "pairs": [
+      [
+        5,
+        6
+      ],
+      [
+        220,
+        226
+      ],
+      [
+        94,
+        100
+      ],
+      [
+        108,
+        114
+      ],
+      [
+        346,
+        352
+      ]
+    ],
+    "J_A_cm2": 40,
+    "retainAll10IQEPairs": true,
+    "baseline8Paired": false,
+    "next": "Reuse successful SVisual batch on nearest bracketing TDRs; regionwise eGap, Rrad, SRH, hDensity, signed hCurrentDensity-Y; no SDevice rerun",
+    "worker": "unconfirmed/common"
+  },
+  "projectBMechanismExtraction20261204": {
+    "status": "OBSERVED_USER_TERMINAL_PASS",
+    "nodes": 10,
+    "expectedRawRows": 240,
+    "validRawRows": 240,
+    "j40RegionRows": 120,
+    "failedNodes": [],
+    "missingKeys": [],
+    "zip": "/users/student/team3/CMP_B_MECH_J40.3rthgyww/CMP_B_MECH_J40.zip",
+    "zipUploaded": false,
+    "mechanismConfirmed": false,
+    "next": "Upload ZIP and independently audit and compare all five matched-J conditions",
+    "worker": "unconfirmed/common"
+  },
+  "projectBMechanismAudit20261204": {
+    "status": "DERIVED_FROM_UPLOADED_ZIP",
+    "qbNm": [
+      6,
+      6.8,
+      7,
+      7.5,
+      7.9
+    ],
+    "rawRows": 240,
+    "J40Rows": 120,
+    "iqeReproduced": true,
+    "interpolation": "normalize recombination rate by J at endpoints, logJ interpolate and scale to J40; density and signed current regional means direct logJ",
+    "ON": {
+      "rad_1e13": [
+        1.047197,
+        1.382468,
+        1.196785,
+        1.225674,
+        1.2638
+      ],
+      "srh_1e12": [
+        11.10543,
+        4.541621,
+        9.898681,
+        8.950399,
+        6.673709
+      ],
+      "edgeEGap_1e12": [
+        2.354756,
+        5.102275,
+        1.860756,
+        2.432514,
+        4.230011
+      ],
+      "edgeSRHRad": [
+        1.081715,
+        0.337513,
+        0.832635,
+        0.728086,
+        0.552586
+      ],
+      "outwardHoleMean_A_cm2": [
+        812.58,
+        1663.77,
+        624.29,
+        821.95,
+        1372.98
+      ]
+    },
+    "mechanismConfirmed": false,
+    "zipUploaded": true,
+    "next": "verify mesh/PAR/axis/metadata, eDensity/Auger and boundary lateral flux, retain all data"
+  },
+  "projectBFinalExtraction20261204": {
+    "status": "OBSERVED_USER_TERMINAL_PASS",
+    "nodes": 10,
+    "rawRegionRows": 240,
+    "j40Rows": 120,
+    "profiles": 280,
+    "missingFields": 0,
+    "zip": "/users/student/team3/CMP_B_FINAL_J40.zcjygb1v/CMP_B_FINAL_J40.zip",
+    "zipUploaded": false,
+    "mechanismConfirmed": false,
+    "next": "Upload ZIP, audit actual profiles, geometry, units, mesh/PAR and combine prior J40 analysis",
+    "worker": "unconfirmed/common"
+  },
+  "projectBFinalAudit20261204": {
+    "status": "DERIVED_ACTUAL_UPLOADED_ZIP_MESH_SENSITIVITY_UNRESOLVED",
+    "qbNm": [
+      6,
+      6.8,
+      7,
+      7.5,
+      7.9
+    ],
+    "rawRows": 240,
+    "J40Rows": 120,
+    "profiles": 280,
+    "profileRows": 51780,
+    "separatorRows": 72,
+    "parSameHash": true,
+    "ON": {
+      "radPct": [
+        41.945,
+        55.374,
+        47.937,
+        49.094,
+        50.621
+      ],
+      "srhPct": [
+        44.482,
+        18.191,
+        39.649,
+        35.85,
+        26.731
+      ],
+      "augerPct": [
+        3.854,
+        5.586,
+        4.649,
+        4.969,
+        5.278
+      ],
+      "eGapPct": [
+        9.432,
+        20.437,
+        7.453,
+        9.743,
+        16.943
+      ],
+      "outwardHoleLine_A_cm2_um": [
+        36.401,
+        79.115,
+        28.836,
+        37.505,
+        65.483
+      ],
+      "pSideElectronPct": [
+        0.05252,
+        0.0519,
+        0.02944,
+        0.03193,
+        0.04225
+      ]
+    },
+    "meshConverged": false,
+    "centerQWSampleCount": [
+      3,
+      4
+    ],
+    "mechanismConfirmed": false,
+    "next": "Mesh sensitivity of representative 6.8 and 7.9 with finer vertical MQW resolution before firm physical optimum; otherwise conditional reporting"
+  },
+  "projectBPresentationDecision20261204": {
+    "status": "USER_CONFIRMED_DEFER_MESH_VALIDATION",
+    "meshConverged": false,
+    "newRun": false,
+    "representativeQbNm": [
+      6,
+      6.8,
+      7,
+      7.5,
+      7.9
+    ],
+    "retainAll10IQEPairs": true,
+    "next": "Prepare final presentation with measured-from-simulation results and explicit limitations; integrate prior deck if supplied",
+    "worker": "unconfirmed/common"
   }
 }

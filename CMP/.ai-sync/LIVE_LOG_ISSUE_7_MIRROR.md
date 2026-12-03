@@ -15430,3 +15430,275 @@ AI: ChatGPT
 - 원본 25장과 PDF를 보며 각자 7:30 리허설, Q&A 25장은 시간 외. 원본 20장 축약본 사용하지 않음.
 
 ---
+
+## 2026-12-03T16:02:32Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (현재 채팅 작업자 미확정; Project B 담당 주수빈)
+AI: ChatGPT
+구분: RESULT / BLOCKER / HANDOFF
+상태: OBSERVED SWB status / IQE optimum UNRESOLVED
+
+요약: 사용자 최종 SWB 화면 27 QB 두께 x Trap OFF/ON = 54조건. OFF 27/27 done, ON 10/27 done (4.3,6,6.4,6.7,6.8,7,7.3,7.4,7.5,7.9nm); ON 17 failed (4,4.5,5.6,5.7,5.8,5.9,6.1,6.2,6.3,6.5,6.6,6.9,7.1,7.2,7.6,7.7,8nm). 총 37/54. 색상 기준 상태 관찰, 실제 5V 로그/실패 원인/새 성능값 미확인.
+근거: 사용자 업로드 SWB 화면 1~54행 및 기존 GitHub 11/22 raw result records. 기존 QB7 eGap 최소, QB7.5 Rrad 최대는 제한된 비교이며 IQE 미확정.
+변경: TEAM_TIMELINE, ERROR_LOG, CURRENT_STATUS, NEXT_ACTIONS, LIVE_STATE md/json, RELAY 갱신. 학교 코드/실행/결과 불변.
+다음: 10개 ON/OFF 쌍 5V 로그 및 동일 조건/AreaFactor 확인, 공통 J 범위에서 IQE와 trap penalty 비교, Rrad 및 eGap 진단. 실패조건을 0으로 대체하지 않음. 역사적 8nm ON은 별도 프로젝트 참고값. 작업자 미확정이므로 개인 타임라인 미수정.
+
+---
+
+## 2026-12-03T16:06:26Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (현재 작업자 미확정)
+AI: ChatGPT
+구분: DECISION / HANDOFF
+상태: LITERATURE REVIEW / PROPOSED
+요약: Chang2020 doi:10.1186/s11671-020-03372-3 원문 Fig1–8 재검토. QB6/9/12nm, J40, 0.5um damage, 26nm EBL, APSYS. 수직 정공 수송/측방 확산 억제/손실 감소를 CMP D5에서 검증하는 방향 제안. Baek2023 doi:10.1038/s41467-023-36773-w 반대 경향도 확인; 논문 일치를 강제하지 않음.
+다음: matched J40 및 1/10/100 가능한 범위, 10쌍 ON/OFF IQE 및 trap penalty, lateral hole/current, vertical band/hole, 동일 영역 순재결합 검증. 기존 QB7/7.5 수치는 예비 결과. 코드/실험 불변, IQE 최적값 미확정.
+변경: TEAM_TIMELINE, CURRENT_STATUS, NEXT_ACTIONS, LIVE_STATE md/json.
+
+---
+
+## 2026-12-03T16:15:48Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: PROGRESS / HANDOFF
+상태: OBSERVED / extraction PROPOSED
+## 2026-12-04 Project B IQE extraction inventory (OBSERVED school terminal)
+- User selects all 10 paired QB conditions. Actual `/users/student/team3/JSB/CMP_3V/CMP_B_5nm_3V` read-only terminal: n6_des.plt DF-ISE header has terminal time, voltage, displacement/e/h/total current and charge ONLY; no recombination channels, no anchored CurrentPlot block in grep. n6 has 15 bias TDRs n6_bias_0000..0014_des.tdr plus final n6_des.tdr. n6 log/out Curve trace finished and both electrode AreaFactor=1. Full final bias and actual per-snapshot voltage mapping still need audit; other 19 nodes not verified. gtree confirms 27 QB splits and NtSide=0/1e18; 6nm OFF n5 ON n6, 7nm OFF n94 ON n100, 7.5nm OFF n108 ON n114.
+- NEXT (proposed): read actual gtree depth1/3/7 mapping and pp6 Solve/Plot time/fileprefix plus final log; smoke-test SVisual batch integrate_field on existing n6 final TDR, listing fields/regions, compare QW Rrad to archived value. Use separate scratch directory; no SDevice rerun. If confirmed, batch remaining snapshots with actual bias mapping and PLT J; do not calculate IQE from terminal-only PLT or sum e/h trap capture as independent pair loss. Exact school SVisual version execution not yet verified; reference index checked. No IQE or code modification observed. Worker not explicitly identified; common record.
+
+
+
+---
+
+## 2026-12-03T16:17:53Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: PROGRESS / BLOCKER
+상태: OBSERVED / extraction PROPOSED
+## 2026-12-04 Project B 20-node mapping / n6 TDR fields (OBSERVED school terminal)
+- gtree actual SDevice OFF/ON node pairs (QB nm): 4.3 430/436, 6 5/6, 6.4 290/296, 6.7 150/156, 6.8 220/226, 7 94/100, 7.3 304/310, 7.4 318/324, 7.5 108/114, 7.9 346/352. n6 last anode 5.000V 2.553e-3 raw, Curve trace finished previously observed. pp6 Quasistationary Plot times .62,.64,.645,.65,.655,.66,.665,.67,.68,.69,.70,.72,.74,.78,.82 nominal 3.10..4.10V; actual snapshot correspondence and all other logs/settings pending.
+- School SVisual T-2022.03 batch loads n6_des.tdr, list_fields and list_regions succeed. Fields include RadiativeRecombination, exact case srhRecombination, AugerRecombination, eGapStatesRecombination, hCurrentDensity-X/Y, hDensity; hGapStatesRecombination absent. First test no RESULT/FAILED output, root cause not confirmed; no successful numerical integration yet. Older H2013 syntax -region/-material vs O2018/V2024 -regions/-materials; use local help and explicit 12 bulk QW regions, write output to scratch file, smoke-check archived n6 Rrad ~9.770910e15 s^-1 um^-1 before batch. No source/run edits. Injection-based qRrad/I can avoid summing incomplete trap channels if steady-state and dimensional normalization validated; clarify metric definition with A. No IQE calculated yet.
+
+
+
+---
+
+## 2026-12-03T16:19:00Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: BLOCKER / FIX
+상태: OBSERVED error / PROPOSED fix
+## 2026-12-04 Project B SVisual integration smoke test 2 (OBSERVED / FIX PROPOSED)
+- Actual T-2022.03 `help integrate_field` supports -plot, -geom, -field, -regions/-materials, -returndomain; does NOT advertise -dataset. All four integrations failed `reference resolving failed [geom]` after load_file only. No numerical values extracted. This is postprocessing context resolution, not a new SDevice failure.
+- Proposed minimal fix: create_plot -name IQE_Test -dataset $d, then integrate_field -plot IQE_Test -geom $d -field $f -regions $q; also report -returndomain output. Validate against archived n6 Rrad 9.770910e15 s^-1 um^-1 and QW domain ~0.12 um2 before full batch. No source or simulation changes; fix untested on school server. Current worker unconfirmed.
+
+
+
+---
+
+## 2026-12-03T16:22:35Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: FIX / RESULT / HANDOFF
+상태: OBSERVED test success / full extraction PROPOSED
+## 2026-12-04 Project B SVisual batch integration TEST3 PASS (OBSERVED school output)
+- Actual school T-2022.03 `create_plot -name IQE_Test -dataset $d` then `integrate_field -plot IQE_Test -geom $d -field $f -regions $q` returned numerical integrals over 12 bulk QW regions for n6 final 5V: Rrad 9.7709101696e15, SRH 5.65650758342e14, Auger 4.5737151144e15, eGap 3.685297912e13 [s^-1 um^-1], area 0.119999945164 um2 via -returndomain. Rrad and eGap agree with prior manual displayed values; first geometry error resolved. hGap not saved. n6 last rounded total 2.553e-3, AreaFactor1, conditional q*Rrad/I ~61.32% (assuming A/um, steady conduction; not measured IQE). Prior Lee timeline uses injection-normalized metric as one of multiple definitions; actual final A curve definition must be confirmed before claiming exact alignment.
+- NEXT PROPOSED: extract Rrad and domain only from existing 20-node bias TDRs and final TDR, using same 12 regions, separate scratch per sweep, 5V log check, keep missing/errors explicit. Package raw CSV, actual PLT and pp cmd, compact log audit; map saved bias schedule to filename/PLT, verify current/AreaFactor/normalization, derive qRrad/I and J=|I|*1e8/10 conditionally and interpolate at J1/10/40/100 only within coverage. No new device solve, no source edits, no full batch observed yet. Worker identity unconfirmed.
+
+
+
+---
+
+## 2026-12-03T16:32:10Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: RESULT / HANDOFF
+상태: OBSERVED extraction success / IQE UNRESOLVED
+## 2026-12-04 Project B 20-node bulk radiative extraction PASS (OBSERVED user terminal)
+- All 20 selected OFF/ON nodes 430/436,5/6,290/296,150/156,220/226,94/100,304/310,318/324,108/114,346/352 returned 16 rows each. raw.csv 321 lines including header; no ,NA rows reported. Batch passes extraction-count and explicit failure checks; not yet independently audited numeric content/bias/current normalization. ZIP created on school server `/users/student/team3/CMP_B_IQE_FULL.U8ux7R/CMP_B_IQE_DATA.zip` (241K, 01:28 KST); user has not yet uploaded archive to this chat. No new SDevice runs or source edits.
+- NEXT: user downloads via MobaXterm SFTP and uploads ZIP. Inspect raw.csv, audit.txt, input pp decks and PLT headers/data; verify 20 final biases/AreaFactor, 15 snapshot schedules/numbering, domains, current conservation and displacement, dimensional consistency. Then derive injection-normalized qRrad/I vs J, interpolate only in shared supported range for 1/10/40/100 A/cm2, compare ON/OFF and thickness optimum. No IQE values or optimum claimed from extraction count alone. Worker identity remains unconfirmed; common records only.
+
+
+
+---
+
+## 2026-12-03T16:36:01Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: RESULT / HANDOFF
+상태: OBSERVED PLT audit / IQE pending
+## 2026-12-04 Project B uploaded PLT audit (OBSERVED actual 20 files / conditional J)
+- User uploaded all 20 n*_des.plt files, read actual DF-ISE datasets/data via Python. All parse without nonfinite values; all last anode V=5; all 16 nominal bias points (3.10..4.10 and 5V) found exactly in each PLT. Anode displacement current identically zero; terminal current balance relative error <=3.47e-14 for V>=3.1. Current magnitude monotonically increasing in this range. Trap ON terminal current less than OFF at 5V in all 10 pairs. No recombination data in PLT. n6 final I=2.55263092116525e-3 raw.
+- Conditional full-width 10um, A/um, AreaFactor1 conversion J=|I|*1e7: common snapshot-sampled J range across 20 nodes ~4.16206 to 24557.2915 A/cm2, assuming actual pp schedules/TD R mapping match nominal. J=1 cannot be interpolated for all 20 (4.3,6.7,6.8 OFF minima >1); J=10,40,100 appear covered. No extrapolation. Need raw.csv, audit.txt, pp_des.cmd files for actual integral values, per-node bias mapping/AreaFactor confirmation; no IQE optimum yet. No school code/run changes. Worker unconfirmed.
+
+
+
+---
+
+## 2026-12-03T16:39:10Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: RESULT / HANDOFF
+상태: DERIVED conditional IQE / mechanism pending
+## 2026-12-04 Project B matched-J injection-normalized IQE (DERIVED from uploaded 42 files)
+- Read all actual 20 PLT, 20 pp CMD, raw.csv (320 unique complete rows), audit.txt (20 Curve trace finished, 40 electrode AreaFactor1 records). All pp have 22 explicit traps with correct 0/1e18, same physics/solver/output after node references and trap concentration normalization; 15 times .62,.64,.645,.65,.655,.66,.665,.67,.68,.69,.70,.72,.74,.78,.82, final 1, goal5V, exact matching PLT time/voltage for each node. TDR filename index -> schedule assumed sequential per verified output naming; no actual TDR metadata, SDE/PAR/mesh received. QW domains 0.119999796152..0.120000243187 um2. PLT displacement=0 and max terminal relative imbalance 2.681e-14 on matched snapshots. All 320 qRrad/I efficiencies 1.023..74.142%. Conditional full-width 10um 2D A/um, AreaFactor1, J=abs(I)*1e7, eta=100*q*Rrad/abs(I), linear interpolation in log J without extrapolation. Common sampled J 4.162056..24557.291 A/cm2; J1 incomplete (4.3/6.7/6.8 OFF missing). Not a calibrated measured IQE or EQE.
+- Matched J40 OFF/ON IQE (%) by thickness: 4.3 58.9018/50.2066; 6 47.3362/41.9448; 6.4 58.4936/50.1322; 6.7 59.9597/49.8798; 6.8 69.7194/55.3740; 7 52.2442/47.9365; 7.3 61.5384/51.7046; 7.4 64.6514/52.3334; 7.5 54.7962/49.0937; 7.9 61.3723/50.6208. 6.8 highest ON/OFF at J10/40/100; ON 38.8701/55.3740/62.8378%; alternative linear J ON 37.3389/54.3124/62.3685%, remains #1. vs 7.9 ON +4.7532 pp (+9.39%) J40. 6.8 J40 OFF-ON 14.3455 pp (20.576% relative) LARGEST among 10; 7 smallest 4.3076 pp (8.2452% relative). Thus 6.8 best observed absolute IQE at targets, NOT proven sidewall trap mitigation; 7 best J40 damage penalty. 5V ON best 7nm (63.336%) at different high J; avoid conflation. 8nm paired ON failed; 7.9 near-reference NOT baseline. No monotonic thin-is-better; Chang mechanism unproven, nonmonotonic optical efficiency result. No results altered.
+- NEXT compare representative 6.8 (highest IQE), 7.0 (lowest penalty), 7.9 (near thick ref) at matched J40 or nearest bias bracket; extract sidewall eGap and lateral hCurrentDensity-Y toward damage, hole density if needed. Interpolated J40 V for ON 6.8 3.2869,7 3.2612,7.9 3.3172; actual TDR snapshots bracket these, not exact values. Need actual mesh/PAR/TD R bias metadata or state caveats; final A IQE definition verify. Worker not explicitly confirmed, common only.
+
+
+
+---
+
+## 2026-12-03T17:03:30Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: RESULT / HANDOFF
+상태: DERIVED / mechanism UNRESOLVED
+## 2026-12-04 Project B Chang literature comparison (DERIVED / hypotheses UNVERIFIED)
+- Checked publisher HTML Chang 2020 DOI 10.1186/s11671-020-03372-3 Figs 1–8: 6/9/12 nm, 10x10um, 4 In0.18Ga0.82N/GaN QWs, 26nm p-Al0.15Ga0.85N EBL, 200nm ITO, APSYS drift-diffusion/Schrodinger/Poisson, LEE88.1%, damaged width 0.5um, separate electron/hole traps (Ec-0.24/Ev+0.46 eV; 1e13/1.6e13 cm^-3, sigma 3.4e-17/2.1e-15 cm2). OFF EQE at J40=28.8/24.0/22.2%; ON thinner also higher EQE; Fig8 edge SRH/Rrad increases with QB thickness (Fig5 OFF opposite). CMP D5, Nt1e18, Ev+0.75, sigma1e-15, narrower sweep and injection IQE are not direct replication. Actual SDE/PAR/mesh/quantum models need verification.
+- CMP J40 6.8 vs 7.9 OFF gain 8.3471 pp, ON gain 4.7532 pp; absolute trap penalty INCREASES by ~3.5939 pp. Relative penalty also larger at 6.8 (~20.576% vs ~17.52%). 6.0 vs 7.9 ON 41.9448 vs 50.6208%, opposite thinner-is-better; both ON/OFF nonmonotonic. This algebraic decomposition is not a causal separation of trap vs intrinsic effects. Existing historical 5V eGap not matched-J and separate 8nm baseline unverified. 2023 DOI 10.1038/s41467-023-36773-w reports thicker QB 3.5/7.5/10.5 reduces surface current and improves peak EQE; authors propose electron tunneling/confinement, not verified in CMP; different operating regime/model. 
+- NEXT unchanged: matched J40 6.8/7/7.9 OFF/ON (add 6.0 as reversal control if needed); edge SRH/Rrad (same spatial scope), eGap diagnostic, signed outward lateral hole flux, center/edge QW hole/electron density, valence band, electron leakage and QW Rrad/SRH/Auger as available. Verify mesh and source/PAR before causal claims, no rerun yet. Worker not explicitly confirmed; common analysis only. No new simulation result.
+
+---
+
+## 2026-12-03T17:07:25Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: DECISION / HANDOFF
+상태: PROPOSED
+요약: 사후 선별된 QB6.8/7.4/7.9는 J40 ON/OFF IQE 단조 방향을 보이는 예시로만 사용 가능. 전체 10쌍 결과 및 실패 조건 보존, 전체 단조성/Chang 측벽 억제 재현 주장 금지. J40 OFF-ON penalty 14.3455/12.3180/10.7516 pp로 오히려 얇을수록 증가. 대표 심층 분석은 기존 6.8(최고 IQE), 7.0(최소 penalty), 7.9(near-reference) 유지, 6.0(반대 경향) 추가 권장. J10/40/100 공통 비교 및 동일 J 측벽 eGap/외향 정공전류/캐리어 분포 검증. 결과 선별은 사후 탐색임을 명시하고 모든 원본 결과 유지. 사용자 최종 조건 선택 미확정, 새 시뮬레이션/코드/데이터 변경 없음.
+
+---
+
+## 2026-12-03T17:13:26Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: HANDOFF
+상태: PROPOSED
+요약: 발표 연속성 고려 대표 분석 6.0/6.8/7.0/7.5/7.9 nm 권장(기존 6/7/7.5 유지, 최고 IQE 6.8, 근접 기준 7.9). 8nm는 별도 과거 기준이며 동일 프로젝트 ON 실패 명시. J40 기존 6/7/7.5 ON=41.9448/47.9365/49.0937%, OFF=47.3362/52.2442/54.7962%로 Chang thinner-is-better 반대. 6.8/7.4/7.9 부분 경향은 사후 탐색 예시이고 trap penalty는 반대. 전체 10쌍 보존 및 보고. Chang DOI 10.1186/s11671-020-03372-3 원문 HTML 확인. 동일 J 측벽 SRH/rad 및 lateral hole current 추가 분석 전 기전 일치 주장 불가. 사용자 최종 채택 미확정, 원본/코드 변경 없음.
+
+---
+
+## 2026-12-03T17:20:37Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: DECISION / HANDOFF
+상태: CONFIRMED user scope / PROPOSED extraction
+사용자 확정 QB 6.0/6.8/7.0/7.5/7.9 nm, OFF/ON 5/6,220/226,94/100,108/114,346/352. 전체 10쌍 IQE 보존 및 보고. J40 양쪽 bracket TDR 최대 20개에서 QW별 Clean/DmgL/DmgR eGap/SRH/Rrad/hDensity/hCurrentDensity-Y 추출. 면적 평균 측방 전류는 flux가 아니며 좌우 방향 검증 필요. 이전 성공 batch 재사용, 기존 PLT로 매칭. 새 계산/원본 수정 없음. SDE/PAR/mesh 및 TDR metadata, 원인 미검증.
+
+---
+
+## 2026-12-03T17:36:42Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: PROGRESS / HANDOFF
+상태: OBSERVED existing batch / PROPOSED new extraction
+사용자 terminal에서 기존 CMP_B_IQE_FULL.U8ux7R/batch.tcl 원문, raw.csv header, n226 DF-ISE 17-column PLT header, 실제 T-2022.03 svisual path와 성공 log 확인. 새 로컬 전달용 CMP_B_J40_extract.py 작성, Python syntax 검사 완료, 학교 실행 미검증. 기존 PLT 및 raw.csv 기반 각 10 node J40 bracket 자동 선택, 최대20 TDR, 12 QW regions x 5 fields (eGap, signed hCurrentDensity-Y, hDensity, SRH, Rrad) + domain, logJ interpolation, explicit incomplete flag, new scratch and ZIP. No original edits/new SDevice solve. User upload script and execute; inspect output before physical interpretation. TDR mapping inferred; regional signed J mean not interface flux.
+
+---
+
+## 2026-12-03T17:42:26Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: RESULT / HANDOFF
+상태: OBSERVED terminal extraction PASS
+10/10 batch exit0, raw expected/valid240/240, J40 region rows120, no failed nodes/missing keys/errors. ZIP /users/student/team3/CMP_B_MECH_J40.3rthgyww/CMP_B_MECH_J40.zip. All J40 brackets valid. User to upload ZIP; actual data not yet audited, mechanism not confirmed. Assumed A/um, width10um, AreaFactor1, inferred TDR mapping, regional current mean not interface flux. No source changes or solver reruns.
+
+---
+
+## 2026-12-03T17:51:36Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: RESULT / HANDOFF
+상태: DERIVED actual uploaded ZIP / mechanism UNRESOLVED
+240 raw,120 interpolated verified; all 10 prior IQEs reproduced by endpoint qRrad/I then logJ interpolation; direct rate interpolation differs. Current-normalized rate comparison 6/6.8/7/7.5/7.9 ON: Rrad [1e13] 1.047197/1.382468/1.196785/1.225674/1.263800; SRH [1e12] 11.10543/4.541621/9.898681/8.950399/6.673709; edge eGap [1e12] 2.354756/5.102275/1.860756/2.432514/4.230011. Edge ordinary SRH/Rrad 1.081715/.337513/.832635/.728086/.552586. Signed outward regional hole mean A/cm2 812.58/1663.77/624.29/821.95/1372.98 (axis assumption, not flux). 6.8 vs7.9: rad +9.39%, SRH -31.95%, eGap +20.62%, outward mean +21.18%; Chang Fig8 ordinary SRH/Rrad partly agrees, explicit trap/lateral trends oppose. QW4 ON radiative share 94.25..97.34%, no uniformity proof. No full loss budget, no net trap rate or mechanism proven. Verify SDE/PAR/mesh/axis and TDR metadata; eDensity/Auger and actual interface flux next. No source or raw changes.
+
+---
+
+## 2026-12-03T17:57:11Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: PROGRESS / HANDOFF
+상태: PROPOSED extraction script / school unrun
+## 2026-12-04 Project B follow-up final mechanism extraction (PROPOSED / school unrun)
+- User asks fast extraction of remaining quantities. Reopened uploaded prior ZIP and successful script; exact manifest validated locally (10 nodes,20 TDRs), created downloadable CMP_B_J40_final_extract.py, Python compile and Tcl completeness checked. Reuses previous server manifest and validates 240 area keys. New scratch only, no solver run or source edits.
+- Extract eDensity/Auger/eCurrentDensity-X/Y/hCurrentDensity-X per 12 QW regions for all 20 snapshots; 120 J40 rows. Auger normalized by current before logJ interpolation; densities/current means direct logJ. Cutline CSV export all available fields: vertical center, two assumed D5 interfaces and near-clean offsets, per-QW near-clean lateral current line, candidate p-side x=.119 for electron leakage. 14 profiles per snapshot, max280; coordinate assumptions and local SVisual cutline syntax not yet verified. Source/PAR/mesh identity and selected geometry/model excerpts captured for audit, not proof of mesh convergence. Profiles raw endpoints only, do not mix unequal spatial grids. Missing fields/cuts explicit, partial ZIP preserved. Do not interpret near-interface line integral as exact boundary flux without geometry/unit validation.
+- NEXT user uploads script to /users/student/team3 and runs python3 /users/student/team3/CMP_B_J40_final_extract.py; upload generated CMP_B_FINAL_J40.zip even if PARTIAL. Worker unconfirmed/common only.
+
+---
+
+## 2026-12-03T18:01:32Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: RESULT / HANDOFF
+상태: OBSERVED terminal PASS
+All 10 nodes exit0, raw 240/240, J40 120/120, profiles280/280, all field missing counts zero, no failed nodes/keys/profiles/audit issues. ZIP /users/student/team3/CMP_B_FINAL_J40.zcjygb1v/CMP_B_FINAL_J40.zip not yet uploaded. Profile CSV existence only, actual content/geometry/units/mesh/PAR/axis/TDR metadata require audit. No exact boundary flux claim. Next upload ZIP and combine prior J40 physical analysis. No solver rerun or source modifications.
+
+---
+
+## 2026-12-03T18:08:40Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: RESULT / HANDOFF
+상태: DERIVED actual final ZIP / mesh sensitivity UNRESOLVED
+301 entries, 240 raw/120 J40, 280 profiles, 51780 rows incl72 separators; previous manifest identical, interpolation verified. Actual SDE split/EBL0/D5 axes confirmed, all 10 pp PAR same SHA and ON/OFF share mesh within thickness. J40 ON rad/SRH/Auger/eGap (% of injected charge): 6=41.945/44.482/3.854/9.432;6.8=55.374/18.191/5.586/20.437;7=47.937/39.649/4.649/7.453;7.5=49.094/35.850/4.969/9.743;7.9=50.621/26.731/5.278/16.943. Sum99.57–99.71%, electron-side consistency, not exact net pair trap proof. 6.8 SRH reduction vs7.9 mainly QW1/3; QW4 SRH actually higher. Near-clean lateral hole cutline integral 36.401/79.115/28.836/37.505/65.483 A/cm2*um (not exact boundary flux); 6.8 highest, opposite Chang mitigation. p-side electron fraction all <0.07%; no strong leakage explanation. Material Ec/Ev offsets .191791/.143831 eV identical, QW center sampling only3–4 points including endpoints; mesh sensitivity plausible, not proven. Recommend cloned fine MQW mesh 6.8/7.9 comparison at J40 before strong causal conclusion. No source or raw modifications, all 10 pairs retained.
+
+---
+
+## 2026-12-03T18:11:44Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: HANDOFF
+상태: PROPOSED mesh sensitivity pilot
+User agrees to continue. Reopened actual final ZIP source_audit: SDE Ref.MQW (0.0020 0.15 0.0004 0.010) line106; candidate change maxX only to 0.0005, preserve other inputs; compare QB6.8/7.9 ON at matched J40, optionally finer mesh and 7.0 later. First read live SDE, pp214/340, pp226/352 and SWB metadata; preserve original, new clone only. No school code modification or solver run. Not a convergence certification.
+
+---
+
+## 2026-12-03T18:13:20Z — soybeanmilk0514-jpg
+
+[2026-12-04 KST]
+작업자: 공용 분석 (미확정)
+AI: ChatGPT
+구분: DECISION / HANDOFF
+상태: CONFIRMED user decision / mesh UNRESOLVED
+사용자 시간 부족으로 추가 Mesh 검증 생략, 최종 발표자료 제작으로 전환. 6.8nm는 현재 Mesh/성공 조건 내 최고 IQE, 7nm 측벽 지표 최소. 전체10쌍 결과 유지, 대표 6/6.8/7/7.5/7.9 심층 분석, 8nm ON 실패 및 7.9 근접 기준 명시. Chang 부분 일치 및 반대 경향 모두 보고. 새로운 시뮬레이션/원본 수정 없음.
+
+---
