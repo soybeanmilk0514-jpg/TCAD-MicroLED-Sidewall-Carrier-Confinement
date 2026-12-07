@@ -15724,3 +15724,85 @@ AI: ChatGPT
 사용자 요청에 따라 기존 수정본의 마지막 2개 부록을 Research Limitations / Future Research Plan으로 교체. 총 10장, 첫 8장 slide XML 및 notes 동일 확인. 9장 Mesh/수렴·비교 범위/문헌 모델 차이/물리 기전 한계, 10장 수치검증→물리검증→설계최적화 계획. 파일 ProjectB_최종발표_주수빈_한계및후속계획.pptx. 추가 시뮬레이션 미실행, 원본 연구 결과 변경 없음.
 
 ---
+
+## 2026-12-07T06:45:33Z — soybeanmilk0514-jpg
+
+[2026-12-07 KST]
+작업자: 주수빈
+AI: ChatGPT
+구분: PROGRESS
+상태: PROPOSED / DERIVED
+
+## 2026-12-07 Project B 5 V nonmonotonic current mechanism audit (DERIVED / PROPOSED, NOT CAUSALLY CONFIRMED)
+- Re-read CURRENT_STATUS and archived PROJECTB_QB_RADIATIVE_TRAPON_20261122.csv / PROJECTB_QB_EGAP_TRAPON_4CASE_SUMMARY_20261122.csv. QB6/7/7.5 raw I (mA if A/um convention holds) 2.552631/2.486687/2.798942. Conditional qRrad (mA/um) 1.565472/1.574971/1.682612 and I-qRrad 0.987159/0.911716/1.116329; radiative fractions 61.3278/63.3361/60.1160%. QB7->7.5 added current 0.312255, radiative equivalent +0.107641 (34.47%), residual +0.204614 (65.53%); QB7->6 added current 0.065944, radiative equivalent -0.009499, residual +0.075443. Residual includes all other current pathways; cannot label as solely leakage or SRH/Auger. Archived same-bias TDR and 2D normalization caveats remain.
+- 7.5 QW4 radiative +11.70% vs 7, eGap integral +12.79%, but damaged-QW eGap equivalent increase only ~0.000685 mA/um (electron-side trap diagnostic, not net pair loss). 7.5 maximum current among these three is not proof of superior hole injection. Hypotheses: polarization-dependent band bending/screening, local carrier densities and electrochemical potential gradients, competition between transport/recombination and overflow in EBL0 structure; no proven exact thickness mechanism. 6 vs7 width reduction may ease transport but not proven. Chang DOI 10.1186/s11671-020-03372-3 and literature on polarization/leakage support general possibilities only.
+- Proposed minimal check: existing 5V PLT n6/n100/n114 anode/cathode electron/hole components; 5V TDR Ec/Ev, quasi-Fermi, vertical Jn/Jp and carrier densities; electron flux into p-GaN; full-region SRH/Auger and mesh/geometry equivalence. Do not use J40 fields to prove 5V causes. No new run or PPT modification; no final optimum or causal claim adopted.
+
+
+---
+
+## 2026-12-07T07:06:16Z — soybeanmilk0514-jpg
+
+[2026-12-07 KST]
+작업자: 주수빈
+AI: ChatGPT
+구분: DECISION
+상태: OBSERVED / USER DECISION
+
+## 2026-12-07 JuSubin final presentation unified five representative QB conditions (USER DECISION / ARTIFACT)
+- User requests I–V, IQE, Radiative, eGap graphs use same five conditions 6.0/6.8/7.0/7.5/7.9 nm. Edited latest 35-slide PPT, retained 35 slides, main Project B comparison p25–30. J40 local J–V plots use audited bracket endpoints (not full I–V curves) and interpolated Vf; IQE OFF/ON five representative conditions, all ten audited J40 pairs preserved in slide notes. Radiative uses five J40 normalized Rrad and QW4 shares, eGap uses five J40 normalized loss and near-edge lateral electron/hole transport. Historical p27 5V decomposition only three verified legacy conditions; 6.8/7.9 explicitly marked unavailable, not fabricated, and 7.5 maximum limited to original three. No 5V causal conclusion inferred from J40. Presentation schematic is illustrative, not TCAD raw image.
+- Output local CMP_최종발표_ProjectB_5조건_통일.pptx; binary not uploaded to GitHub. Source result data and TCAD code unchanged, no new simulation. 8nm ON failed in matched sweep, 7.9 near-reference only. Full 6.8/7.9 5V raw PLT and saved TDR values unavailable in current workspace; retain limitations and obtain originals before five-way full-voltage analysis.
+
+---
+
+## 2026-12-07T07:33:20Z — soybeanmilk0514-jpg
+
+[2026-12-07 16:28 KST]
+작업자: 주수빈
+AI: ChatGPT
+구분: DECISION
+상태: OBSERVED / USER DECISION
+
+## 2026-12-07 JuSubin presentation p31 common baseline comparison (USER DECISION / ARTIFACT)
+- User requests replacing right-hand 6.8 vs7.9 comparison with common Project A/B QB8nm baseline, including SRH. Modified only slide 31 of uploaded 35-slide deck; retained 5-condition J40 recombination plot. Common baseline Trap ON IQE J10 35.1%, J100 56.7% (provided deck p5); QB6.8 J10 38.8701%, J100 62.8378%, J40 55.374%, SRH 18.191%, eGap 20.437%, Auger 5.586% (Dec4 audit). J10 +3.77 pp, J100 +6.14 pp, separate-run mesh equivalence unverified. Common baseline J40 raw IQE/SRH/eGap/Auger not located in available records; marked unavailable, no fabricated values or different-J comparison. 8nm ON in B sweep remains failed. Local output CMP_최종발표_31페이지_공통Baseline비교.pptx, no binary upload, no TCAD/data modification. Further J40 common-baseline comparison requires source extraction.
+
+---
+
+## 2026-12-07T07:38:13Z — soybeanmilk0514-jpg
+
+[2026-12-07 KST]
+작업자: 주수빈
+AI: ChatGPT
+구분: DECISION
+상태: OBSERVED / USER DECISION
+
+## 2026-12-07 JuSubin final slide 28/31 comparison revision (USER DECISION / ARTIFACT)
+- User reverted p31 comparison to 7.9→6.8 nm at J40 Trap ON; retained original five-condition chart, included actual IQE 50.62→55.37%, SRH 26.73→18.19%, eGap 16.94→20.44%, Auger 5.28→5.59% and audited unrounded differences +4.75/−8.54/+3.49/+0.31 pp. 7.9 is near-reference, not common baseline. p28 adds one line for common QB8→6.8 nm Trap ON IQE at J10 35.10→38.87%, J100 56.70→62.84%; no 8nm J40 data substituted. Separate-run mesh equivalence remains unverified. Source p5 and Dec4 audit; no new simulation or data edits. Output local CMP_최종발표_IQE_SRH_최종비교.pptx, 35 slides, only p28/p31 changed; rendered both for readability. Binary not uploaded to GitHub.
+
+---
+
+## 2026-12-07T07:44:53Z — soybeanmilk0514-jpg
+
+[2026-12-07 KST]
+작업자: 주수빈
+AI: ChatGPT
+구분: DECISION
+상태: OBSERVED / USER DECISION
+
+## 2026-12-07 JuSubin final presentation conclusion and rendering (USER DECISION / ARTIFACT)
+- User requested independent A/B research summaries instead of cross-project IQE comparison on p34. Revised p34 to two columns: A carbon edge designs, no IQE improvement at J10, C trap loss and lateral QW diffusion; B 27 QB conditions / 10 converged pairs, 6.8nm highest observed J40 IQE 55.37%, 7nm minimum eGap among five representative conditions, lower ordinary SRH contributing to IQE increase. No new physical finding or TCAD change. TOC p2 aligned and updated to research summaries; page numbers 1–35 normalized, duplicate cover number removed. All 35 pages rendered in order and reviewed via contact sheets. Local PPTX and rendered PDF CMP_최종발표_최종완성본, binary not uploaded to GitHub. Other slide research content retained.
+
+---
+
+## 2026-12-07T07:47:02Z — soybeanmilk0514-jpg
+
+[2026-12-07 KST]
+작업자: 주수빈
+AI: ChatGPT
+구분: DECISION
+상태: OBSERVED / USER DECISION
+
+## 2026-12-07 JuSubin final slide 33 research limits revision (USER DECISION / ARTIFACT)
+- Revised p33 only into completed research vs limitations/future work: QB sweep and matched-J IQE, five-condition J–V and recombination/near-edge transport, reference comparison; future mesh sensitivity and J1, band/field/quasi-Fermi and carrier profiles, SRH mechanism/net trap rate/interface flux, structural/model sensitivity. At user request omit failed 8nm Trap ON from slide 33 only; underlying research record and limitation unchanged. No new simulation or data edits. Output local CMP_최종발표_최종본.pptx and PDF, 35 slides; target slide rendered and visually checked, other 34 slide XMLs identical. Binary not uploaded to GitHub.
+
+---
